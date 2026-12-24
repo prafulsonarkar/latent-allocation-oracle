@@ -1,0 +1,9 @@
+curves,n,fixed,oracle,fixed_equiv,monotone_pct,ceiling_db,ceiling_db_lo,ceiling_db_hi,envelope_db,envelope_db_lo,envelope_db_hi,saving_pct,saving_pct_lo,saving_pct_hi,cnorm_three_db,cnorm_three_db_lo,cnorm_three_db_hi,cnorm_three_captured_pct,cnorm_three_captured_pct_lo,cnorm_three_captured_pct_hi,cnorm_three_saving_pct,cnorm_three_saving_pct_lo,cnorm_three_saving_pct_hi,cnorm_deck4_db,cnorm_deck4_db_lo,cnorm_deck4_db_hi,cnorm_deck4_captured_pct,cnorm_deck4_captured_pct_lo,cnorm_deck4_captured_pct_hi,cnorm_deck4_saving_pct,cnorm_deck4_saving_pct_lo,cnorm_deck4_saving_pct_hi
+spectral_rd_celeba_64,5000,21.275,21.446,71.057,100.000,0.171,0.159,0.182,0.171,0.159,0.182,7.120,6.660,7.540,0.005,0.001,0.008,2.659,0.825,4.359,0.190,0.050,0.260,0.004,0.001,0.008,2.503,0.518,4.428,0.200,0.040,0.350
+spectral_rd_chestxray14_64,5000,28.132,28.228,69.508,99.380,0.096,0.088,0.105,0.096,0.088,0.105,4.990,4.550,5.390,0.001,-0.002,0.003,1.104,-1.684,3.257,0.040,-0.080,0.120,0.001,-0.000,0.002,1.342,-0.464,2.186,0.040,-0.020,0.100
+spectral_rd_cifar10_64,5000,21.796,22.067,71.669,99.960,0.272,0.257,0.287,0.272,0.257,0.287,8.600,8.150,9.030,0.009,0.004,0.012,3.147,1.587,4.482,0.340,0.180,0.420,0.007,0.003,0.012,2.682,1.169,4.203,0.300,0.140,0.420
+flextok_celeba,250,16.341,16.839,77.369,96.800,0.498,0.414,0.573,0.485,0.401,0.560,18.200,15.400,20.200,,,,,,,,,,,,,,,,,,
+karl_celeba,500,19.800,20.032,70.929,98.200,0.232,0.189,0.273,0.226,0.185,0.262,8.400,6.900,9.602,,,,,,,,,,,,,,,,,,
+karl_cifar10,500,23.726,24.097,71.138,98.000,0.371,0.307,0.439,0.363,0.303,0.424,8.500,7.000,9.800,,,,,,,,,,,,,,,,,,
+odp_s256_celeba,1000,17.666,17.897,73.506,93.100,0.231,0.201,0.259,0.220,0.192,0.246,9.400,8.200,10.550,,,,,,,,,,,,,,,,,,
+odp_s256_cifar10,1000,19.144,19.574,74.678,87.800,0.430,0.382,0.479,0.406,0.361,0.451,12.000,10.650,13.300,,,,,,,,,,,,,,,,,,

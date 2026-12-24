@@ -1,0 +1,16 @@
+model,dataset,quantity,estimate,ci_lo,ci_hi
+flextok,celeba,ceiling_db,0.280,0.198,0.361
+flextok,celeba,saving_pct,10.672,8.069,13.440
+flextok,celeba,ceiling_ratio,2.052,1.747,2.373
+karl,celeba,ceiling_db,0.086,0.040,0.131
+karl,celeba,saving_pct,0.255,-1.203,1.748
+karl,celeba,ceiling_ratio,1.320,1.149,1.498
+karl,cifar10,ceiling_db,0.123,0.049,0.197
+karl,cifar10,saving_pct,-1.932,-3.458,-0.432
+karl,cifar10,ceiling_ratio,1.301,1.120,1.492
+odp,celeba,ceiling_db,0.128,0.094,0.164
+odp,celeba,saving_pct,5.064,3.725,6.488
+odp,celeba,ceiling_ratio,1.478,1.351,1.621
+odp,cifar10,ceiling_db,0.403,0.341,0.469
+odp,cifar10,saving_pct,9.345,7.684,11.063
+odp,cifar10,ceiling_ratio,1.997,1.830,2.175

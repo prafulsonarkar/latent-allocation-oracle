@@ -1,0 +1,20 @@
+[CIFAR-10] metrics on 20000 train and 10000 test images ...
+  calibration rho(measure, log MSE@64): deck4 +0.763  three +0.804  edge_only +0.805  hf +0.257   -> selected: edge_only
+  deck4      test: rho(logMSE) +0.77  rho(log a) +0.61  rho(k) +0.08 | alloc +0.081 dB of +0.405 (20%) | Q1-Q5 gap 5.23 -> 4.40 (oracle 2.91, 36% of oracle reduction)
+  three      test: rho(logMSE) +0.81  rho(log a) +0.55  rho(k) -0.04 | alloc +0.079 dB of +0.405 (20%) | Q1-Q5 gap 5.48 -> 4.65 (oracle 3.20, 36% of oracle reduction)
+  edge_only* test: rho(logMSE) +0.81  rho(log a) +0.49  rho(k) -0.12 | alloc +0.097 dB of +0.405 (24%) | Q1-Q5 gap 5.36 -> 3.87 (oracle 3.22, 70% of oracle reduction)
+  references: variance alloc -0.072 dB | spectral +0.205 dB | rho(HF, logMSE) test +0.24
+[CelebA] metrics on 20000 train and 10000 test images ...
+  calibration rho(measure, log MSE@64): deck4 +0.543  three +0.653  edge_only +0.589  hf +0.500   -> selected: three
+  deck4      test: rho(logMSE) +0.55  rho(log a) +0.37  rho(k) -0.12 | alloc +0.025 dB of +0.266 (10%) | Q1-Q5 gap 3.67 -> 2.98 (oracle 2.60, 65% of oracle reduction)
+  three    * test: rho(logMSE) +0.66  rho(log a) +0.36  rho(k) -0.23 | alloc +0.033 dB of +0.266 (13%) | Q1-Q5 gap 4.19 -> 3.59 (oracle 3.06, 53% of oracle reduction)
+  edge_only  test: rho(logMSE) +0.59  rho(log a) +0.29  rho(k) -0.24 | alloc +0.015 dB of +0.266 (6%) | Q1-Q5 gap 3.66 -> 3.00 (oracle 2.75, 72% of oracle reduction)
+  references: variance alloc -0.143 dB | spectral +0.068 dB | rho(HF, logMSE) test +0.55
+[ChestX-ray14] metrics on 20000 train and 10000 test images ...
+  calibration rho(measure, log MSE@64): deck4 +0.638  three +0.688  edge_only +0.597  hf +0.130   -> selected: three
+  deck4      test: rho(logMSE) +0.63  rho(log a) +0.44  rho(k) -0.10 | alloc +0.023 dB of +0.183 (13%) | Q1-Q5 gap 3.88 -> 3.38 (oracle 3.12, 65% of oracle reduction)
+  three    * test: rho(logMSE) +0.68  rho(log a) +0.45  rho(k) -0.15 | alloc +0.028 dB of +0.183 (15%) | Q1-Q5 gap 4.09 -> 3.49 (oracle 3.33, 79% of oracle reduction)
+  edge_only  test: rho(logMSE) +0.59  rho(log a) +0.36  rho(k) -0.17 | alloc +0.007 dB of +0.183 (4%) | Q1-Q5 gap 3.28 -> 2.25 (oracle 2.71, 178% of oracle reduction)
+  references: variance alloc -0.122 dB | spectral +0.020 dB | rho(HF, logMSE) test +0.12
+
+saved paper1_out/table5_cnorm.(csv|tex), table5_cnorm_selection.csv, table6_cnorm_equalisation.csv, results/cnorm_<ds>_64.npz   (* = selected on the calibration half)

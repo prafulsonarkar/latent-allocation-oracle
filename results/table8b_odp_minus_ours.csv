@@ -1,0 +1,7 @@
+dataset,quantity,estimate,ci_lo,ci_hi
+celeba,ceiling_db,0.128,0.094,0.164
+celeba,saving_pct,5.064,3.725,6.488
+celeba,ceiling_ratio,1.478,1.351,1.621
+cifar10,ceiling_db,0.403,0.341,0.469
+cifar10,saving_pct,9.345,7.684,11.063
+cifar10,ceiling_ratio,1.997,1.830,2.175
