@@ -1,0 +1,86 @@
+# latent-allocation-oracle
+
+Code and per-image results for the paper
+
+**An Oracle Analysis of Per-Image Latent Allocation in Adaptive Image Tokenizers**
+Praful Sonarkar, Pooja Jain, Richa Makhijani, Gaurav Sharma
+(submitted to the Journal of Visual Communication and Image Representation)
+
+The paper measures how much any per-image token allocator can gain over a fixed token count. For each image it
+computes a Lagrangian (equal-slope) oracle on that image's rate–distortion curve at a mean budget of 64 tokens. It then
+compares the oracle with fixed allocation, equal-distortion allocation, KARL's learned allocator and a hand-crafted
+complexity score (c_norm).
+
+Every number in the paper can be regenerated from the files in `results/` without a GPU.
+
+## Repository layout
+
+| File | What it does |
+|---|---|
+| `nested_vae_spectral.py` | Trains the nested-dropout VAE (64x64) and writes its per-image R–D curves (`train`, `eval` commands) |
+| `spectral_rd_vae_test.py` | Helper module imported by `nested_vae_spectral.py` |
+| `export_eval256.py` | Exports the evaluation images at 256x256 for the pretrained tokenizers |
+| `odp_oracle.py` | Per-image R–D curves for One-D-Piece-S-256 |
+| `karl_oracle.py` | Per-image R–D curves for KARL (small) |
+| `flextok_oracle.py` | Per-image R–D curves for FlexTok (CelebA) |
+| `rate_savings.py` | Oracle ceilings, rate savings, common-grid results, c_norm gain |
+| `rule_test_v2.py` | Equal-slope vs equal-distortion vs fixed allocation; KARL headroom |
+| `paper1_extras.py` | Hardest-20% (worst-case) analysis |
+| `ceiling_by_budget.py` | Oracle ceiling as a function of the mean budget |
+| `cnorm_analysis.py` | c_norm calibration (Spearman correlations) and complexity-quintile gaps |
+
+## results/
+
+| File | Contents |
+|---|---|
+| `spectral_rd_{cifar10,celeba,chestxray14}_64.npz` | Per-image MSE on the token grid, our VAE |
+| `rate_{cifar10,celeba,chestxray14}_64.npz` | Per-image rate of our VAE |
+| `odp_s256_{cifar10,celeba}.npz` | Per-image MSE, One-D-Piece-S-256 |
+| `karl_{cifar10,celeba}.npz` | Per-image MSE, KARL |
+| `flextok_celeba.npz` | Per-image MSE, FlexTok |
+| `cnorm_{cifar10,celeba,chestxray14}_64.npz` | Per-image c_norm features and scores |
+| `cnorm_out2.txt` | Output log of `cnorm_analysis.py` |
+| `table*.csv` | Tables written by the analysis scripts |
+
+## Reproducing the paper's numbers (CPU only)
+
+Run from the repository root:
+
+```
+python ceiling_by_budget.py
+python rule_test_v2.py --boot 1000
+python rate_savings.py --boot 1000
+python rate_savings.py --boot 1000 --grid 32,64,128,256
+python paper1_extras.py --boot 300
+```
+
+`cnorm_analysis.py` needs the image folders of the three datasets. Its output is already saved as
+`results/cnorm_out2.txt`.
+
+All analyses use the second half of `np.random.default_rng(0).permutation(N)` as the test half, a mean budget of
+B = 64 and percentile bootstrap confidence intervals.
+
+## Regenerating the R–D curves (GPU)
+
+```
+python nested_vae_spectral.py train --dataset cifar10 --root <path to CIFAR-10>
+python nested_vae_spectral.py eval  --dataset cifar10 --root <path to CIFAR-10> --ckpt runs/cifar10_64/best.pt
+```
+
+Repeat with `--dataset celeba` and `--dataset chestxray14`. Usage for the folder datasets, including the one-time
+resize step, is given at the top of `nested_vae_spectral.py`. The scripts for One-D-Piece, KARL and FlexTok need the
+official code and pretrained weights of those tokenizers; usage is given at the top of each script.
+
+## Datasets
+
+CIFAR-10, CelebA and NIH ChestX-ray14 are publicly available and are not included here.
+
+## Requirements
+
+Python 3, PyTorch, NumPy, SciPy and Pillow. The tokenizer scripts additionally need the dependencies of the
+corresponding official repositories.
+
+## Funding
+
+This work was supported by the Visvesvaraya PhD Scheme Phase 2, Ministry of Electronics and Information Technology
+(MeitY), Government of India.
