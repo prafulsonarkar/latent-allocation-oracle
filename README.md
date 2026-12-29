@@ -31,6 +31,7 @@ Every number in the paper can be regenerated from the files in `results/` withou
 | `ceiling_by_budget.py` | Oracle ceiling as a function of the mean budget |
 | `cnorm_analysis.py` | c_norm calibration (Spearman correlations) and complexity-quintile gaps |
 | `p1_revision.py` | Revision analyses: KARL headroom split into eps choice and allocation, all eps settings, equal-distortion vs fixed with CIs, 5th-percentile and quintile tables, KARL envelope, best mapping of c_norm, rate in nats |
+| `p1_revision2.py` | Remaining revision numbers: KARL split with "no more tokens", LPIPS rate savings and agreement, running-minimum check, best-mapping intervals, saturation |
 | `p1_fig_rd.py` | Figure of the rate–distortion curves (aggregate, and per-image by quintile) |
 | `lpips_oracle.py` | LPIPS version of the oracle on CelebA (our VAE and One-D-Piece); `vae`/`odp` need a GPU, `analyse` runs on CPU |
 
@@ -59,6 +60,7 @@ python rate_savings.py --boot 1000
 python rate_savings.py --boot 1000 --grid 32,64,128,256
 python paper1_extras.py --boot 300
 python p1_revision.py --boot 1000
+python p1_revision2.py
 python p1_fig_rd.py
 python lpips_oracle.py analyse --boot 1000
 ```
