@@ -8,10 +8,11 @@ Praful Sonarkar, Pooja Jain, Richa Makhijani, Gaurav Sharma
 
 The paper measures how much any per-image token allocator can gain over a fixed token count. For each image it
 computes a Lagrangian (equal-slope) oracle on that image's rate–distortion curve at a mean budget of 64 tokens. It then
-compares the oracle with fixed allocation, equal-distortion allocation, KARL's learned allocator and a hand-crafted
-complexity score (c_norm).
+compares the oracle with fixed allocation, equal-distortion allocation, KARL's learned allocator and two training-free
+complexity scores (c_norm and JPEG file size).
 
-Every number in the paper can be regenerated from the files in `results/` without a GPU.
+Every number in the paper can be regenerated from the files in `results/` without a GPU. Only the reconstruction
+figure (Fig. 4) needs the trained VAE checkpoint and a GPU (`recon_figure.py`).
 
 ## Repository layout
 
@@ -32,6 +33,11 @@ Every number in the paper can be regenerated from the files in `results/` withou
 | `cnorm_analysis.py` | c_norm calibration (Spearman correlations) and complexity-quintile gaps |
 | `p1_revision.py` | Revision analyses: KARL headroom split into eps choice and allocation, all eps settings, equal-distortion vs fixed with CIs, 5th-percentile and quintile tables, KARL envelope, best mapping of c_norm, rate in nats |
 | `p1_revision2.py` | Remaining revision numbers: KARL split with "no more tokens", LPIPS rate savings and agreement, running-minimum check, best-mapping intervals, saturation |
+| `jpeg_allocator.py` | JPEG file size as a second training-free complexity score (`sizes` needs the image folders, `analyse` runs on CPU) |
+| `kl_oracle.py` | Oracle and equal distortion for our VAE with rate measured as KL divergence (nats) instead of dimensions (CPU) |
+| `jpeg_ci.py` | JPEG-size and percentile-scaling rows of the c_norm table, with the paper's confidence intervals (CPU) |
+| `recon_figure.py` | Reconstruction figure: fixed, equal-distortion and oracle sizes for CelebA images (needs the VAE checkpoint) |
+| `app/app.py` | Interactive Gradio app over the per-image results (CPU only); see `app/README.md` |
 | `p1_fig_rd.py` | Figure of the rate–distortion curves (aggregate, and per-image by quintile) |
 | `lpips_oracle.py` | LPIPS version of the oracle on CelebA (our VAE and One-D-Piece); `vae`/`odp` need a GPU, `analyse` runs on CPU |
 
@@ -40,11 +46,12 @@ Every number in the paper can be regenerated from the files in `results/` withou
 | File | Contents |
 |---|---|
 | `spectral_rd_{cifar10,celeba,chestxray14}_64.npz` | Per-image MSE on the token grid, our VAE |
-| `rate_{cifar10,celeba,chestxray14}_64.npz` | Per-image rate of our VAE |
+| `rate_{cifar10,celeba,chestxray14}_64.npz` | Per-image KL rate of our VAE (`kl_grid`: KL of the first d dimensions for every d on the grid) |
 | `odp_s256_{cifar10,celeba}.npz` | Per-image MSE, One-D-Piece-S-256 |
 | `karl_{cifar10,celeba}.npz` | Per-image MSE, KARL |
 | `flextok_celeba.npz` | Per-image MSE, FlexTok |
 | `cnorm_{cifar10,celeba,chestxray14}_64.npz` | Per-image c_norm features and scores |
+| `jpeg_{cifar10,celeba,chestxray14}_64.npz` | JPEG file size (bytes, quality 75) of each 64x64 image, same order as `spectral_rd_*` |
 | `lpips_vae_celeba.npz`, `lpips_odp_celeba.npz` | Per-image LPIPS and MSE on the size grid, CelebA |
 | `cnorm_out2.txt` | Output log of `cnorm_analysis.py` |
 | `table*.csv` | Tables written by the analysis scripts |
@@ -63,6 +70,9 @@ python p1_revision.py --boot 1000
 python p1_revision2.py
 python p1_fig_rd.py
 python lpips_oracle.py analyse --boot 1000
+python jpeg_allocator.py analyse --boot 1000
+python jpeg_ci.py
+python kl_oracle.py
 ```
 
 `cnorm_analysis.py` needs the image folders of the three datasets. Its output is already saved as
@@ -78,7 +88,8 @@ python nested_vae_spectral.py train --dataset cifar10 --root <path to CIFAR-10>
 python nested_vae_spectral.py eval  --dataset cifar10 --root <path to CIFAR-10> --ckpt runs/cifar10_64/best.pt
 ```
 
-Repeat with `--dataset celeba` and `--dataset chestxray14`. Usage for the folder datasets, including the one-time
+Repeat with `--dataset celeba` and `--dataset chestxray14`. The reconstruction figure is then
+`python recon_figure.py --root <CelebA 64x64 folder> --ckpt runs/celeba_64/best.pt --n_per_group 1`. Usage for the folder datasets, including the one-time
 resize step, is given at the top of `nested_vae_spectral.py`. The scripts for One-D-Piece, KARL and FlexTok need the
 official code and pretrained weights of those tokenizers; usage is given at the top of each script.
 
