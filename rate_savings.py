@@ -38,7 +38,7 @@ def oracle_idx_for_rate(cur, dg, d_avg):
             lo = mid
         else:
             hi = mid
-    return np.argmin(cur + np.sqrt(lo * hi) * dg[None, :], axis=1)
+    return np.argmin(cur + hi * dg[None, :], axis=1)     # hi side of the bisection: mean size never exceeds d_avg
 
 
 def oracle_rate_for_mse(cur, dg, target):

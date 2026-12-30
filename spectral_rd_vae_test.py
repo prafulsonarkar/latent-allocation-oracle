@@ -92,7 +92,7 @@ def lagrange_alloc(curves, d_grid, d_avg):
             lo = mid
         else:
             hi = mid
-    return d_idx(np.sqrt(lo * hi))
+    return d_idx(hi)                     # hi side of the bisection: mean size never exceeds d_avg
 
 
 def variance_alloc(logvar, d_grid, d_avg):
