@@ -34,6 +34,7 @@ figure (Fig. 4) needs the trained VAE checkpoint and a GPU (`recon_figure.py`).
 | `p1_revision.py` | Revision analyses: KARL headroom split into eps choice and allocation, all eps settings, equal-distortion vs fixed with CIs, 5th-percentile and quintile tables, KARL envelope, best mapping of c_norm, rate in nats |
 | `p1_revision2.py` | Remaining revision numbers: KARL split with "no more tokens", LPIPS rate savings and agreement, running-minimum check, best-mapping intervals, saturation |
 | `jpeg_allocator.py` | JPEG file size as a second training-free complexity score (`sizes` needs the image folders, `analyse` runs on CPU) |
+| `make_tables.py` | Writes the LaTeX bodies of Tables 2–5 and the appendix tables directly from `results/*.npz` (1000 draws, CPU) |
 | `p1_audit.py` | Reanalyses after the pre-submission audit: KARL native vs fixed-budget mode, equal distortion across budgets/grids/metrics, mean per-image PSNR, spectral predictor, matched-image codec ratios, easiest 80%, KARL splits, hardest-set selection (CPU) |
 | `imagenet_val_export.py` | Saves the first 2,000 ImageNet-1k validation images (Hugging Face `ILSVRC/imagenet-1k`, gated) for the in-distribution runs of One-D-Piece and KARL (`--imagenet_root`; KARL also `--eps`) |
 | `kl_oracle.py` | Oracle and equal distortion for our VAE with rate measured as KL divergence (nats) instead of dimensions (CPU) |
@@ -78,6 +79,7 @@ python jpeg_allocator.py analyse --boot 1000
 python jpeg_ci.py
 python kl_oracle.py
 python p1_audit.py
+python make_tables.py
 ```
 
 `cnorm_analysis.py` needs the image folders of the three datasets. Its output is already saved as
