@@ -168,5 +168,34 @@ def main():
     print(f"wrote {OUT}/*.tex")
 
 
+
+
+def edsweep():
+    """Appendix table: equal distortion minus fixed across budgets, grids and metrics (from p1_audit.py ed)."""
+    import csv
+    rows = list(csv.DictReader(open(os.path.join("paper1_out", "audit_ed.csv"))))
+    cell = {}
+    for r in rows:
+        lo, hi, v = float(r["ci_lo"]), float(r["ci_hi"]), float(r["db"])
+        mark = "" if lo <= 0 <= hi else ("$^{+}$" if lo > 0 else "$^{-}$")
+        cell[(r["codec"], r["dataset"], r["setting"], r["metric"])] = f"${v:+.2f}${mark}"
+    order = [("Ours", "CIFAR-10"), ("Ours", "CelebA"), ("Ours", "ChestX-ray14"), ("One-D-Piece", "ImageNet (val)"),
+             ("One-D-Piece", "CelebA"), ("One-D-Piece", "ChestX-ray14"), ("One-D-Piece", "CIFAR-10 (upscaled 8x)"),
+             ("KARL (fixed budget)", "ImageNet (val)"), ("KARL (fixed budget)", "CelebA"),
+             ("KARL (fixed budget)", "ChestX-ray14"), ("KARL (fixed budget)", "CIFAR-10 (upscaled 8x)"), ("FlexTok", "CelebA")]
+    sets = ["B=32", "B=64", "B=128", "common grid, B=64"]
+    out = []
+    for c, d in order:
+        vals = [cell.get((c, d, st, m), "--") for st in sets for m in ("aggregate PSNR", "mean per-image PSNR")]
+        dl = d.replace(" (val)", "").replace(" (upscaled 8x)", DAG)
+        out.append(f"{c} & {dl} & " + " & ".join(vals) + r" \\")
+    open(os.path.join(OUT, "edsweep.tex"), "w").write("\n".join(out))
+    print("wrote edsweep.tex")
+
+
 if __name__ == "__main__":
     main()
+    if os.path.exists(os.path.join("paper1_out", "audit_ed.csv")):
+        edsweep()                       # needs `python p1_audit.py ed` first
+    else:
+        print("skipped edsweep.tex: run `python p1_audit.py ed` first")
