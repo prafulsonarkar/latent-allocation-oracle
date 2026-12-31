@@ -35,6 +35,7 @@ figure (Fig. 4) needs the trained VAE checkpoint and a GPU (`recon_figure.py`).
 | `p1_revision2.py` | Remaining revision numbers: KARL split with "no more tokens", LPIPS rate savings and agreement, running-minimum check, best-mapping intervals, saturation |
 | `jpeg_allocator.py` | JPEG file size as a second training-free complexity score (`sizes` needs the image folders, `analyse` runs on CPU) |
 | `p1_audit.py` | Reanalyses after the pre-submission audit: KARL native vs fixed-budget mode, equal distortion across budgets/grids/metrics, mean per-image PSNR, spectral predictor, matched-image codec ratios, easiest 80%, KARL splits, hardest-set selection (CPU) |
+| `imagenet_val_export.py` | Saves the first 2,000 ImageNet-1k validation images (Hugging Face `ILSVRC/imagenet-1k`, gated) for the in-distribution runs of One-D-Piece and KARL (`--imagenet_root`; KARL also `--eps`) |
 | `kl_oracle.py` | Oracle and equal distortion for our VAE with rate measured as KL divergence (nats) instead of dimensions (CPU) |
 | `jpeg_ci.py` | JPEG-size and percentile-scaling rows of the c_norm table, with the paper's confidence intervals (CPU) |
 | `recon_figure.py` | Reconstruction figure: fixed, equal-distortion and oracle sizes for CelebA images (needs the VAE checkpoint) |
@@ -52,6 +53,7 @@ figure (Fig. 4) needs the trained VAE checkpoint and a GPU (`recon_figure.py`).
 | `karl_{cifar10,celeba}.npz` | Per-image MSE, KARL |
 | `flextok_celeba.npz` | Per-image MSE, FlexTok |
 | `cnorm_{cifar10,celeba,chestxray14}_64.npz` | Per-image c_norm features and scores |
+| `odp_s256_imagenet.npz`, `karl_imagenet.npz` | One-D-Piece (2,000 images) and KARL (1,000 images, eps 0.03–0.25) on ImageNet-1k validation images |
 | `jpeg_{cifar10,celeba,chestxray14}_64.npz` | JPEG file size (bytes, quality 75) of each 64x64 image, same order as `spectral_rd_*` |
 | `lpips_vae_celeba.npz`, `lpips_odp_celeba.npz` | Per-image LPIPS and MSE on the size grid, CelebA |
 | `cnorm_out2.txt` | Output log of `cnorm_analysis.py` |

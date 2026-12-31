@@ -31,7 +31,8 @@ pick = lambda D, i: D[np.arange(len(D)), i]
 PAIRS = [("spectral_rd_cifar10_64", "Ours", "CIFAR-10"), ("spectral_rd_celeba_64", "Ours", "CelebA"),
          ("spectral_rd_chestxray14_64", "Ours", "ChestX-ray14"), ("odp_s256_celeba", "One-D-Piece", "CelebA"),
          ("odp_s256_cifar10", "One-D-Piece", "CIFAR-10 (upscaled 8x)"), ("karl_celeba", "KARL (fixed budget)", "CelebA"),
-         ("karl_cifar10", "KARL (fixed budget)", "CIFAR-10 (upscaled 8x)"), ("flextok_celeba", "FlexTok", "CelebA")]
+         ("karl_cifar10", "KARL (fixed budget)", "CIFAR-10 (upscaled 8x)"), ("flextok_celeba", "FlexTok", "CelebA"),
+         ("odp_s256_imagenet", "One-D-Piece", "ImageNet (val)"), ("karl_imagenet", "KARL (fixed budget)", "ImageNet (val)")]
 
 
 def split(n):
@@ -101,7 +102,7 @@ def karl():
     print("  (fixed budget between grid sizes: the first column interpolates dB in log tokens, which no mix of the")
     print("   available sizes can reach; the second interpolates MSE linearly in tokens, which a mix of two sizes can.)")
     rng, rows = np.random.default_rng(11), []
-    for ds, name in (("celeba", "CelebA"), ("cifar10", "CIFAR-10 (upscaled 8x)")):
+    for ds, name in (("celeba", "CelebA"), ("cifar10", "CIFAR-10 (upscaled 8x)"), ("imagenet", "ImageNet (val)")):
         z, D, dg, _, te = load(f"karl_{ds}")
         KM, KA = z["karl_mse"][te].astype(float), z["karl_active"][te].astype(float)
         R = np.broadcast_to(dg, D.shape)
@@ -311,7 +312,7 @@ def ksplit():
     print("\n=== KARL headroom split into eps choice and allocation, both definitions (dB, 95% CI) ===")
     print("  same tokens: best point with exactly KARL's token count | no more tokens: best point with at most that count")
     rng, rows = np.random.default_rng(18), []
-    for ds, name in (("celeba", "CelebA"), ("cifar10", "CIFAR-10 (upscaled 8x)")):
+    for ds, name in (("celeba", "CelebA"), ("cifar10", "CIFAR-10 (upscaled 8x)"), ("imagenet", "ImageNet (val)")):
         z, _, _, _, te = load(f"karl_{ds}")
         KM, KA = z["karl_mse"][te].astype(float), z["karl_active"][te].astype(float)
         for j, e in enumerate(z["eps"]):

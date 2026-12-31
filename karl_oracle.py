@@ -42,7 +42,8 @@ from odp_oracle import load_images, NAMES
 # KARL works in blocks of 32 tokens: its halting keeps 32, 64, ... tokens, and a fixed budget of 48 decodes WORSE
 # than 32 for ~80% of images (smoke test), so 16/48 are off its operating range. It never goes below 32 tokens.
 GRID = [32, 64, 96, 128, 160, 192, 224, 256]
-EPS = [0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.10]   # above 0.10 every image already sits at 32 tokens
+EPS = [0.03, 0.04, 0.05, 0.06, 0.07, 0.08, 0.09, 0.10]   # CelebA/CIFAR: above 0.10 (nearly) every image sits at 32 tokens;
+#   ImageNet needs larger eps to reach a mean of 64 tokens: use --eps
 D_AVG = 64
 
 
@@ -160,16 +161,21 @@ def compare(cur, grid, karl_mse, karl_act):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cifar_root"); ap.add_argument("--celeba_root"); ap.add_argument("--chestx_root")
+    ap.add_argument("--imagenet_root", help="folder made by imagenet_val_export.py")
     ap.add_argument("--karl_repo", default="karl"); ap.add_argument("--ckpt", default=None)
     ap.add_argument("--n", type=int, default=1000); ap.add_argument("--bs", type=int, default=16)
     ap.add_argument("--fp32", action="store_true", help="disable fp16 autocast (slower)")
+    ap.add_argument("--eps", default=None, help="comma-separated target L1 errors, e.g. 0.03,0.04,...,0.20 (default: EPS)")
     ap.add_argument("--results", default="results"); ap.add_argument("--out", default="paper1_out")
     a = ap.parse_args()
-    global FP16
+    global FP16, EPS
     FP16 = not a.fp32
+    if a.eps:
+        EPS = [float(e) for e in a.eps.split(",")]
     a.results, a.out = os.path.abspath(a.results), os.path.abspath(a.out)
     roots = {k: (os.path.abspath(v) if v else None) for k, v in
-             (("cifar10", a.cifar_root), ("celeba", a.celeba_root), ("chestxray14", a.chestx_root))}
+             (("cifar10", a.cifar_root), ("celeba", a.celeba_root), ("chestxray14", a.chestx_root),
+              ("imagenet", a.imagenet_root))}
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     os.makedirs(a.results, exist_ok=True); os.makedirs(a.out, exist_ok=True)
     model = build_model(a.karl_repo, a.ckpt, dev)

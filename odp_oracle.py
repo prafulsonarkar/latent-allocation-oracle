@@ -26,7 +26,7 @@ import spectral_rd_vae_test as srd
 from paper1_figures import analyse_quiet, BUDGETS
 
 GRID = [8, 16, 32, 48, 64, 96, 128, 192, 256]
-NAMES = {"cifar10": "CIFAR-10", "celeba": "CelebA", "chestxray14": "ChestX-ray14"}
+NAMES = {"cifar10": "CIFAR-10", "celeba": "CelebA", "chestxray14": "ChestX-ray14", "imagenet": "ImageNet (val)"}
 
 
 def is_eval(path):   # identical to nested_vae_spectral._is_eval
@@ -42,7 +42,7 @@ def load_images(ds, root, n):
     else:
         files = sorted(f for ext in ("jpg", "jpeg", "png")
                        for f in glob.glob(os.path.join(root, "**", f"*.{ext}"), recursive=True))
-        files = [f for f in files if is_eval(f)][:n]
+        files = files[:n] if ds == "imagenet" else [f for f in files if is_eval(f)][:n]   # ImageNet val: no training split
         if not files:
             raise SystemExit(f"no images under {root}")
         pil = [Image.open(f).convert("RGB") for f in files]
@@ -96,6 +96,7 @@ def curves(model, X, dev, bs):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cifar_root"); ap.add_argument("--celeba_root"); ap.add_argument("--chestx_root")
+    ap.add_argument("--imagenet_root", help="folder made by imagenet_val_export.py")
     ap.add_argument("--odp_repo", default="One-D-Piece")
     ap.add_argument("--n", type=int, default=2000, help="test images per dataset")
     ap.add_argument("--bs", type=int, default=16)
@@ -106,7 +107,8 @@ def main():
     model = build_model(a.odp_repo, dev)
     print(f"One-D-Piece-S-256 loaded on {dev} ({sum(p.numel() for p in model.parameters()) / 1e6:.1f} M params)")
     rows = []
-    for ds, root in (("cifar10", a.cifar_root), ("celeba", a.celeba_root), ("chestxray14", a.chestx_root)):
+    for ds, root in (("cifar10", a.cifar_root), ("celeba", a.celeba_root), ("chestxray14", a.chestx_root),
+                     ("imagenet", a.imagenet_root)):
         if not root:
             continue
         X = load_images(ds, root, a.n)
