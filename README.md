@@ -54,6 +54,7 @@ figure (Fig. 4) needs the trained VAE checkpoint and a GPU (`recon_figure.py`).
 | `flextok_celeba.npz` | Per-image MSE, FlexTok |
 | `cnorm_{cifar10,celeba,chestxray14}_64.npz` | Per-image c_norm features and scores |
 | `odp_s256_imagenet.npz`, `karl_imagenet.npz` | One-D-Piece (2,000 images) and KARL (1,000 images, eps 0.03–0.25) on ImageNet-1k validation images |
+| `odp_s256_chestxray14.npz`, `karl_chestxray14.npz` | One-D-Piece (2,000) and KARL (1,000, eps 0.03–0.25) on the original-resolution ChestX-ray14 evaluation images, the same images as our VAE's |
 | `jpeg_{cifar10,celeba,chestxray14}_64.npz` | JPEG file size (bytes, quality 75) of each 64x64 image, same order as `spectral_rd_*` |
 | `lpips_vae_celeba.npz`, `lpips_odp_celeba.npz` | Per-image LPIPS and MSE on the size grid, CelebA |
 | `cnorm_out2.txt` | Output log of `cnorm_analysis.py` |

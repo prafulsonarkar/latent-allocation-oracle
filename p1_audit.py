@@ -32,7 +32,8 @@ PAIRS = [("spectral_rd_cifar10_64", "Ours", "CIFAR-10"), ("spectral_rd_celeba_64
          ("spectral_rd_chestxray14_64", "Ours", "ChestX-ray14"), ("odp_s256_celeba", "One-D-Piece", "CelebA"),
          ("odp_s256_cifar10", "One-D-Piece", "CIFAR-10 (upscaled 8x)"), ("karl_celeba", "KARL (fixed budget)", "CelebA"),
          ("karl_cifar10", "KARL (fixed budget)", "CIFAR-10 (upscaled 8x)"), ("flextok_celeba", "FlexTok", "CelebA"),
-         ("odp_s256_imagenet", "One-D-Piece", "ImageNet (val)"), ("karl_imagenet", "KARL (fixed budget)", "ImageNet (val)")]
+         ("odp_s256_imagenet", "One-D-Piece", "ImageNet (val)"), ("karl_imagenet", "KARL (fixed budget)", "ImageNet (val)"),
+         ("odp_s256_chestxray14", "One-D-Piece", "ChestX-ray14"), ("karl_chestxray14", "KARL (fixed budget)", "ChestX-ray14")]
 
 
 def split(n):
@@ -102,7 +103,8 @@ def karl():
     print("  (fixed budget between grid sizes: the first column interpolates dB in log tokens, which no mix of the")
     print("   available sizes can reach; the second interpolates MSE linearly in tokens, which a mix of two sizes can.)")
     rng, rows = np.random.default_rng(11), []
-    for ds, name in (("celeba", "CelebA"), ("cifar10", "CIFAR-10 (upscaled 8x)"), ("imagenet", "ImageNet (val)")):
+    for ds, name in (("celeba", "CelebA"), ("cifar10", "CIFAR-10 (upscaled 8x)"), ("imagenet", "ImageNet (val)"),
+                     ("chestxray14", "ChestX-ray14")):
         z, D, dg, _, te = load(f"karl_{ds}")
         KM, KA = z["karl_mse"][te].astype(float), z["karl_active"][te].astype(float)
         R = np.broadcast_to(dg, D.shape)
@@ -238,7 +240,9 @@ def ratio():
                                   ("spectral_rd_celeba_64", "karl_celeba", "KARL (fixed budget)", "CelebA"),
                                   ("spectral_rd_celeba_64", "flextok_celeba", "FlexTok", "CelebA"),
                                   ("spectral_rd_cifar10_64", "odp_s256_cifar10", "One-D-Piece", "CIFAR-10 (upscaled 8x)"),
-                                  ("spectral_rd_cifar10_64", "karl_cifar10", "KARL (fixed budget)", "CIFAR-10 (upscaled 8x)")):
+                                  ("spectral_rd_cifar10_64", "karl_cifar10", "KARL (fixed budget)", "CIFAR-10 (upscaled 8x)"),
+                                  ("spectral_rd_chestxray14_64", "odp_s256_chestxray14", "One-D-Piece", "ChestX-ray14"),
+                                  ("spectral_rd_chestxray14_64", "karl_chestxray14", "KARL (fixed budget)", "ChestX-ray14")):
         zo = np.load(os.path.join(RES, other + ".npz")); _, te = split(len(zo["mse"]))
         zv = np.load(os.path.join(RES, vae + ".npz"))
         A0, ga0 = zv["mse"][te].astype(float), zv["d_grid"].astype(float)
@@ -312,7 +316,8 @@ def ksplit():
     print("\n=== KARL headroom split into eps choice and allocation, both definitions (dB, 95% CI) ===")
     print("  same tokens: best point with exactly KARL's token count | no more tokens: best point with at most that count")
     rng, rows = np.random.default_rng(18), []
-    for ds, name in (("celeba", "CelebA"), ("cifar10", "CIFAR-10 (upscaled 8x)"), ("imagenet", "ImageNet (val)")):
+    for ds, name in (("celeba", "CelebA"), ("cifar10", "CIFAR-10 (upscaled 8x)"), ("imagenet", "ImageNet (val)"),
+                     ("chestxray14", "ChestX-ray14")):
         z, _, _, _, te = load(f"karl_{ds}")
         KM, KA = z["karl_mse"][te].astype(float), z["karl_active"][te].astype(float)
         for j, e in enumerate(z["eps"]):
