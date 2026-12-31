@@ -9,12 +9,19 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from paper1_figures import COLOR, MARKER, INK, MUTED, LABEL_FS, LEGEND_FS, PANEL_FS, SEED, panel_label, DPI
+from matplotlib.lines import Line2D
+from paper1_figures import INK, MUTED, LABEL_FS, LEGEND_FS, PANEL_FS, SEED, DPI
 
 OUT = "paper1_out"
-NAMES = {"cifar10": "CIFAR-10", "celeba": "CelebA", "chestxray14": "ChestX-ray14"}
-CODECS = [("spectral_rd_", "_64", "Ours", "-"), ("odp_s256_", "", "One-D-Piece", "--"), ("karl_", "", "KARL (fixed T)", ":"),
-          ("flextok_", "", "FlexTok", "-.")]
+NAMES = {"imagenet": "ImageNet", "cifar10": "CIFAR-10", "celeba": "CelebA", "chestxray14": "ChestX-ray14"}
+COLOR = {"imagenet": "#7d4fc4", "cifar10": "#2a78d6", "celeba": "#eb6834", "chestxray14": "#1baf7a"}  # as fig_budget.py
+MARKER = {"imagenet": "D", "cifar10": "o", "celeba": "s", "chestxray14": "^"}
+CODECS = [("spectral_rd_", "_64", "Ours", "-"), ("odp_s256_", "", "One-D-Piece", "--"),
+          ("karl_", "", "KARL (fixed budget)", ":"), ("flextok_", "", "FlexTok", "-.")]
+
+
+def label_below(ax, text):
+    ax.text(0.5, -0.24, text, transform=ax.transAxes, ha="center", va="top", fontsize=PANEL_FS, color=INK)
 
 
 def test(path):
@@ -34,14 +41,17 @@ def main():
             if not os.path.exists(p):
                 continue
             cur, dg = test(p)
-            a.plot(dg, 10 * np.log10(1 / cur.mean(0)), ls, color=COLOR[ds], marker=MARKER[ds], markersize=6,
-                   label=f"{codec}, {NAMES[ds]}")
+            a.plot(dg, 10 * np.log10(1 / cur.mean(0)), ls, color=COLOR[ds], marker=MARKER[ds], markersize=5,
+                   linewidth=1.6)
     a.set_xscale("log", base=2)
     a.set_xticks([8, 16, 32, 64, 128, 256]); a.set_xticklabels(["8", "16", "32", "64", "128", "256"])
     a.set_xlabel("Number of tokens or latent dimensions"); a.set_ylabel("Aggregate PSNR (dB)")
     a.axvline(64, color=MUTED, linewidth=1)
-    a.legend(fontsize=11, ncol=3, frameon=False, loc="upper center", bbox_to_anchor=(1.1, -0.3))
-    panel_label(a, "(a)")
+    hc = [Line2D([], [], color=INK, linestyle=ls, linewidth=1.6) for _, _, _, ls in CODECS]
+    hd = [Line2D([], [], color=COLOR[d], marker=MARKER[d], linestyle="none", markersize=7) for d in NAMES]
+    fig.legend(hc + hd, [c for _, _, c, _ in CODECS] + list(NAMES.values()), ncol=4, frameon=False,
+               fontsize=LEGEND_FS, loc="upper center", bbox_to_anchor=(0.5, 1.12))
+    label_below(a, "(a)")
 
     cur, dg = test("results/spectral_rd_celeba_64.npz")
     i64 = list(dg).index(64)
@@ -57,8 +67,8 @@ def main():
     b.set_xticks([8, 16, 32, 64, 128, 256]); b.set_xticklabels(["8", "16", "32", "64", "128", "256"])
     b.set_xlabel("Number of latent dimensions"); b.set_ylabel("Per-image PSNR (dB)")
     b.axvline(64, color=MUTED, linewidth=1)
-    b.legend(title="MSE quintile at 64\n(line: median; band: 10-90%)", fontsize=11, title_fontsize=11, frameon=False, loc="upper left")
-    panel_label(b, "(b)")
+    b.legend(title="MSE quintile at 64", fontsize=10, title_fontsize=10, frameon=False, loc="upper left")
+    label_below(b, "(b)")
     fig.subplots_adjust(wspace=0.25)
     for ext in ("pdf", "png"):
         fig.savefig(os.path.join(OUT, f"fig_rd_curves.{ext}"), dpi=DPI, bbox_inches="tight")
