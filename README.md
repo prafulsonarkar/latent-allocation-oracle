@@ -29,7 +29,8 @@ figure (Fig. 4) needs the trained VAE checkpoint and a GPU (`recon_figure.py`).
 | `rate_savings.py` | Oracle ceilings, rate savings, common-grid results, c_norm gain |
 | `rule_test_v2.py` | Equal-slope vs equal-distortion vs fixed allocation; KARL headroom |
 | `paper1_extras.py` | Hardest-20% (worst-case) analysis |
-| `ceiling_by_budget.py` | Oracle ceiling as a function of the mean budget |
+| `ceiling_by_budget.py` | Oracle ceiling as a function of the mean budget (earlier version, three datasets) |
+| `fig_budget.py` | Fig. 2: oracle ceiling against mean budget for all 12 pairs, with the same oracle as `make_tables.py` |
 | `cnorm_analysis.py` | c_norm calibration (Spearman correlations) and complexity-quintile gaps |
 | `p1_revision.py` | Revision analyses: KARL headroom split into eps choice and allocation, all eps settings, equal-distortion vs fixed with CIs, 5th-percentile and quintile tables, KARL envelope, best mapping of c_norm, rate in nats |
 | `p1_revision2.py` | Remaining revision numbers: KARL split with "no more tokens", LPIPS rate savings and agreement, running-minimum check, best-mapping intervals, saturation |
@@ -80,6 +81,7 @@ python jpeg_ci.py
 python kl_oracle.py
 python p1_audit.py
 python make_tables.py
+python fig_budget.py
 ```
 
 `cnorm_analysis.py` needs the image folders of the three datasets. Its output is already saved as
